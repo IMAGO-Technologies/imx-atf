@@ -55,7 +55,7 @@
 #ifdef IMX_EMU
 #define IMX_LPUART_BASE			0x42570000
 #else
-#define IMX_LPUART_BASE			0x44380000
+#define IMX_LPUART_BASE			0x44390000	/* UART2 */
 #endif
 
 #define IMX_BOOT_UART_CLK_IN_HZ		24000000 /* Select 24MHz oscillator */

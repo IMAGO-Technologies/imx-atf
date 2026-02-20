@@ -758,7 +758,7 @@ void __dead2 imx_system_reset(void)
 	/* Force: work, Gracefull: not work */
 	ret = scmi_sys_pwr_state_set(imx9_scmi_handle,
 				     SCMI_SYS_PWR_FORCEFUL_REQ,
-				     SCMI_SYS_PWR_COLD_RESET);
+				     SCMI_SYS_STATE_FULL_RESET);	// IMAGO: SCMI_SYS_PWR_COLD_RESET hangs after BL31
 	if (ret) {
 		VERBOSE("%s failed: %d\n", __func__, ret);
 	}
@@ -815,7 +815,7 @@ void __dead2 imx_system_off(void)
 
 	ret = scmi_sys_pwr_state_set(imx9_scmi_handle,
 				     SCMI_SYS_PWR_FORCEFUL_REQ,
-				     SCMI_SYS_PWR_SHUTDOWN);
+				     SCMI_SYS_STATE_FULL_SHUTDOWN);	// IMAGO: shutdown everything
 	if (ret) {
 		NOTICE("%s failed: %d\n", __func__, ret);
 	}
